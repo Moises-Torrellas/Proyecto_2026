@@ -409,16 +409,16 @@ class ModeloAtletas extends Conexion
         ];
 
         try {
-            $ObjCat = new ModeloCategorias();
-            $ObjPos = new ModeloPosiciones();
-            $ObjRep = new ModeloRepresentantes();
 
+            $ObjCat = new ModeloCategorias();
             if (!$ObjCat->verificarCategoria($this->categoria)) {
                 throw new Exception(INVALID_ID);
             }
+            $ObjPos = new ModeloPosiciones();
             if (!$ObjPos->verificarPosiciones($this->posicion)) {
                 throw new Exception(INVALID_ID . '0');
             }
+            $ObjRep = new ModeloRepresentantes();
             if (!empty($this->representante) && $this->representante !== '0') {
                 if (!$ObjRep->verificarRepresentantes($this->representante)) {
                     throw new Exception(INVALID_ID . '1');
