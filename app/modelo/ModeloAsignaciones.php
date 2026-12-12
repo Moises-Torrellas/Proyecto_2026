@@ -128,7 +128,7 @@ class ModeloAsignaciones extends Conexion
         }
     }
 
-   public function ConsultarAsignaciones(): array
+    public function ConsultarAsignaciones(): array
     {
         $conex = null;
         try {
@@ -445,7 +445,7 @@ class ModeloAsignaciones extends Conexion
         }
     }
 
-   private function ValidarExpresiones(array $datos): void
+    private function ValidarExpresiones(array $datos): void
     {
         // Se mantiene la regex original de IDs
         $regexId = '/^[0-9]+$/';
